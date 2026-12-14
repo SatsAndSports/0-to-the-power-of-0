@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero to Zero — What is 0⁰?</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="story.js"></script>
+<body>
+<header>
+ <a href="#question" class="brand"><svg width="41" height="32" viewBox="0 0 42 32" aria-hidden="true"><defs><linearGradient id="logo"><stop stop-color="#63bbff"/><stop offset=".52" stop-color="#c6bdf9"/><stop offset="1" stop-color="#ffa365"/></linearGradient></defs><path d="M21 16C14 6 12 5 8 6C-2 8 1 27 11 25C18 24 24 6 32 6C43 6 43 26 32 26Q27 26 21 16Z" stroke="url(#logo)" stroke-width="3.4" fill="none"/></svg>Zero to Zero</a>
+ <button id="sound" aria-label="Ambient sound" aria-pressed="false" title="Ambient sound"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+ <button id="chapters" aria-expanded="false" aria-controls="menu"><svg width="17" height="16" stroke="currentColor" stroke-width="1.5"><path d="M1 3h15M1 8h15M1 13h15"/></svg>Chapters</button>
+ <nav id="menu" hidden></nav>
+</header>
+<button id="pause" hidden>Stop autoplay</button>
+<nav id="dots" aria-label="Chapter progress"></nav>
+<main>
+<section id="question" data-name="The question">
+ <canvas id="waves" aria-hidden="true"></canvas>
+ <div class="intro">
+  <div class="eyebrow">The question</div>
+  <h1 aria-label="Zero to the power of zero equals what?"><span>0</span><sup>0</sup><b>=</b>?</h1>
+  <p>What do you think the answer is?</p>
+  <div id="choices"><button>0</button><button>1</button><button>Undefined</button><button>Something else</button></div>
+  <div id="feedback" aria-live="polite"></div>
+ </div>
+ <a class="scroll" href="#one">Scroll to explore<svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 1v20m-7-7 7 7 7-7"/></svg></a>
+</section>
+<section id="one" data-name="The case for one">
+ <article><h2>The case for <em>one</em></h2><p>Start with 2 × 2 × 2. Take away one factor of 2 and you divide the answer by 2. Keep going. What happens when you take away the last factor?</p><p>Try a different base, then slide it all the way to zero.</p><aside id="whyOne"></aside></article>
+ <div class="experiment"><div id="ladder"></div><label>Base <output id="baseValue"></output><input type="range" id="base" min="0" max="100" value="60"></label></div>
+</section>
+<section id="zero" data-name="The case for zero">
+ <article><h2>The case for <em>zero</em></h2><p>Now keep the base at zero. Multiplying any positive number of zeros together gives zero.</p><p>Even a fractional power works. For instance, raising zero to the power ½ means taking its square root. That’s still zero.</p><aside id="whyZero"></aside></article>
+ <div class="experiment"><div id="product"></div><label>Exponent <output id="expValue"></output><input type="range" id="exp" min="0" max="100" value="90"></label></div>
+</section>
+<section id="collision" data-name="Two paths">
+ <article><h2>Same point.<br><em>Different answers.</em></h2><p>Each point on this map is a power. Move right to increase the <strong>base</strong>, or up to increase the <i>exponent</i>.</p><p>Follow the two dots towards the corner. The blue result stays at 1. The orange result stays at 0.</p><aside>Neither path tells us what happens <em>at</em> the corner. What if both numbers shrink together?</aside></article>
+ <div class="experiment"><canvas id="map" aria-label="Two paths along the axes towards zero, with results 1 and 0"></canvas><div id="readings"></div><label>Approach the corner<input type="range" id="progress" value="0"></label></div>
+</section>
+<section id="paths" data-name="Choose an answer">
+ <article><h2>Pick <em>any number</em> between 0 and 1.</h2><p>Try ½. Square it, then take the square root. Or cube it, then take the cube root. You always get ½ back.</p><p>Repeat with higher powers. The base and exponent both head towards zero, yet the answer stays exactly where you put it.</p><aside>Choose another answer and trace its path. Compare the curves as they meet the corner.</aside></article>
+ <div class="experiment"><canvas id="curve" aria-label="Curves approaching the origin with constant results"></canvas><div id="formula"></div><label>Your answer <output id="chosen"></output><input type="range" id="target" min="1" max="99" value="50"></label><div class="actions"><button id="trace">Trace path</button><button id="clear">Reset</button></div></div>
+</section>
+<section id="surface" data-name="A new dimension">
+ <article><h2>Give the answer <em>height.</em></h2><p>Lift each point on the map by the value of its power. The blue edge rises to 1. The orange edge stays on the floor.</p><p>Each curved path stays at its own height. From above they seemed to meet, but now you can see the gap.</p><aside>No single height can join all these paths without a jump.</aside></article>
+ <div class="experiment"><canvas id="plot" tabindex="0" aria-label="Surface of base raised to exponent. Drag or use arrow keys to rotate."></canvas><div class="actions">Drag to rotate <button id="reset">Reset view</button></div></div>
+</section>
+<section id="answer" data-name="The answer">
+ <div class="ending"><h2>So, what is 0⁰?</h2><p id="recap"></p><p>There’s no single value that the nearby powers settle on. Mathematicians call that <em>having no limit</em>. What we do at the point itself depends on the question.</p>
+ <div class="cards"><div>Arithmetic<h3>Often undefined</h3>The division rule breaks at zero. We can leave 0⁰ without a value.</div><div>Limits<h3>Indeterminate</h3>Knowing that both numbers approach zero isn’t enough. We need to know how they get there.</div><div>Counting<h3>Defined as 1</h3>With two colours and three boxes to paint, there are 2³ possible patterns. With no colours and no boxes, there’s one pattern: the empty one.</div></div>
+ <a class="button" href="#question">Back to the question ↑</a></div>
+</section>
+</main>
+</body></html>
